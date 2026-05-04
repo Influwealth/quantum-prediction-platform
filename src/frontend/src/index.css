@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk";
+    --font-body: "Plus Jakarta Sans";
+    --font-mono: "JetBrains Mono";
+    --radius: 0.625rem;
+
+    --background: 0.08 0.01 255;
+    --foreground: 0.94 0.008 255;
+    --card: 0.12 0.015 255;
+    --card-foreground: 0.92 0.01 255;
+    --popover: 0.14 0.018 255;
+    --popover-foreground: 0.92 0.01 255;
+
+    --primary: 0.72 0.22 190;
+    --primary-foreground: 0.08 0.01 190;
+
+    --secondary: 0.18 0.02 255;
+    --secondary-foreground: 0.88 0.01 255;
+    --muted: 0.22 0.015 255;
+    --muted-foreground: 0.58 0.01 255;
+
+    --accent: 0.65 0.25 300;
+    --accent-foreground: 0.08 0.01 300;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.94 0.008 25;
+
+    --border: 0.2 0.02 255;
+    --input: 0.2 0.02 255;
+    --ring: 0.72 0.22 190;
+
+    --chart-1: 0.72 0.22 190;
+    --chart-2: 0.65 0.25 300;
+    --chart-3: 0.62 0.2 150;
+    --chart-4: 0.75 0.18 85;
+    --chart-5: 0.68 0.2 40;
+
+    --sidebar: 0.12 0.015 255;
+    --sidebar-foreground: 0.92 0.01 255;
+    --sidebar-primary: 0.72 0.22 190;
+    --sidebar-primary-foreground: 0.08 0.01 190;
+    --sidebar-accent: 0.22 0.02 255;
+    --sidebar-accent-foreground: 0.85 0.01 255;
+    --sidebar-border: 0.2 0.02 255;
+    --sidebar-ring: 0.72 0.22 190;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@keyframes pulse-subtle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 20px oklch(var(--primary) / 0.4), inset 0 0 20px
+      oklch(var(--primary) / 0.1);
+  }
+
+  .glow-accent {
+    box-shadow: 0 0 24px oklch(var(--accent) / 0.35), inset 0 0 12px
+      oklch(var(--accent) / 0.08);
+  }
+
+  .pulse-subtle {
+    animation: pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px oklch(var(--primary) / 0.5), 0 0 20px
+      oklch(var(--primary) / 0.25);
+  }
+
+  .bg-grid {
+    background-image: linear-gradient(
+        oklch(var(--border) / 0.3) 1px,
+        transparent 1px
+      ), linear-gradient(90deg, oklch(var(--border) / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .surface-elevated {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--card) / 0.8) 0%,
+      oklch(var(--card) / 0.6) 100%
+    );
+    backdrop-filter: blur(8px);
+  }
+
+  .confidence-high {
+    color: oklch(0.62 0.2 150);
+  }
+
+  .confidence-medium {
+    color: oklch(0.75 0.18 85);
+  }
+
+  .confidence-low {
+    color: oklch(0.55 0.22 25);
+  }
+}

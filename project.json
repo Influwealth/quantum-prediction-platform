@@ -1,0 +1,29 @@
+{
+  "overview": "A full-stack Quantum Prediction Platform delivering live sports, politics, finance, and general event predictions powered by an ensemble algorithm that aggregates data from Polymarket, The Odds API, Alpha Vantage, NewsAPI, and Apify. Features a user-facing prediction dashboard with confidence scores, trend indicators, and full audit trails, plus a protected admin panel to configure API keys, data sources, and algorithm parameters.",
+  "features": [
+    "Live prediction feed with confidence scores, trend indicators, and category filtering",
+    "Admin panel for managing API keys, data sources, confidence thresholds, and algorithm weights",
+    "Full prediction audit trail with win/loss history and 30-day tracking per category",
+    "Confidence calibration chart: predicted confidence vs actual accuracy across bins",
+    "Source reliability heatmap showing accuracy per data source per category",
+    "HTTP outcalls to Polymarket, The Odds API, Alpha Vantage, NewsAPI, and Apify",
+    "Ensemble algorithm combining multiple sources with configurable per-source weights",
+    "Protected admin panel via Internet Identity login",
+    "Mobile-responsive design with sidebar navigation and touch-friendly cards",
+    "Analytics dashboard with accuracy trend lines, volume donut chart, and source breakdown"
+  ],
+  "category": "productivity",
+  "tags": [
+    "predictions",
+    "sports",
+    "finance",
+    "analytics",
+    "polymarket",
+    "quantum",
+    "dashboard",
+    "admin",
+    "data-integration",
+    "mobile-responsive"
+  ],
+  "last_updated": "2026-05-03T14:47:25.365Z"
+}

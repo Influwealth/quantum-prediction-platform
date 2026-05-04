@@ -1,0 +1,168 @@
+// Version: 1.0.0
+type AlgorithmConfig__395818633 =
+  {
+    ensembleStrategy : Text;
+    globalConfidenceThreshold : Confidence__323333202;
+    lastUpdatedAt : Timestamp__301639476;
+    lastUpdatedBy : UserId__158757552
+  };
+type AuditEntry__939563140 =
+  {
+    action : Text;
+    actor_ : UserId__158757552;
+    detail : Text;
+    id : Nat;
+    timestamp : Timestamp__301639476
+  };
+type CategoryId__14729845 = Text;
+type CategorySourceConfig__617646034 =
+  {
+    categoryId : CategoryId__14729845;
+    confidenceThreshold : Confidence__323333202;
+    enabled : Bool;
+    sourceId : SourceId__1013024384;
+    weight : Float
+  };
+type Category__1056522408 =
+  {
+    createdAt : Timestamp__301639476;
+    description : Text;
+    displayName : Text;
+    enabled : Bool;
+    iconEmoji : Text;
+    id : CategoryId__14729845;
+    updatedAt : Timestamp__301639476
+  };
+type Confidence__323333202 = Nat;
+type DataSource__1071164780 =
+  {
+    apiKeyMasked : ?Text;
+    apiKeyStored : Bool;
+    cachedPayload : ?Text;
+    confidenceThreshold : Confidence__323333202;
+    description : Text;
+    displayName : Text;
+    enabled : Bool;
+    id : SourceId__1013024384;
+    lastFetchError : ?Text;
+    lastFetchedAt : ?Timestamp__301639476;
+    refreshSchedule : Text;
+    requiresApiKey : Bool;
+    weight : Float
+  };
+type FetchLog__334409506 =
+  {
+    completedAt : ?Timestamp__301639476;
+    id : Nat;
+    note : Text;
+    predictionsIngested : Nat;
+    sourceId : SourceId__1013024384;
+    startedAt : Timestamp__301639476;
+    status : {#failed : Text; #partialSuccess; #success}
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OutcomeStatus__460475429 =
+  {
+    #pending;
+    #resolved : {correct : Bool; resolvedAt : Timestamp__301639476};
+    #voided
+  };
+type PredictionAuditRecord__616942248 =
+  {
+    confidence : Confidence__323333202;
+    note : Text;
+    predictionId : Nat;
+    snapshotAt : Timestamp__301639476;
+    status : OutcomeStatus__460475429
+  };
+type Prediction__10193994 =
+  {
+    categoryId : CategoryId__14729845;
+    confidence : Confidence__323333202;
+    createdAt : Timestamp__301639476;
+    eventDescription : Text;
+    eventId : Text;
+    eventTitle : Text;
+    id : Nat;
+    predictedOutcome : Text;
+    sourcesContributing : [SourceId__1013024384];
+    status : OutcomeStatus__460475429;
+    tags : [Text];
+    updatedAt : Timestamp__301639476
+  };
+type SourceId__1013024384 = Text;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+actor {
+  stable algorithmConfigRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AlgorithmConfig__395818633]];
+      var elementIndex : Nat__490723111
+    };
+  stable auditRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PredictionAuditRecord__616942248]];
+      var elementIndex : Nat__490723111
+    };
+  stable categories :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Category__1056522408]];
+      var elementIndex : Nat__490723111
+    };
+  stable categorySourceConfigs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CategorySourceConfig__617646034]];
+      var elementIndex : Nat__490723111
+    };
+  stable configAuditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditEntry__939563140]];
+      var elementIndex : Nat__490723111
+    };
+  stable fetchLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?FetchLog__334409506]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextAuditId : Nat;
+  stable nextAuditIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextCategoryId : Nat;
+  stable nextCategoryIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextLogId : Nat;
+  stable nextLogIdRef :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable var nextPredId : Nat;
+  stable predictions :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Prediction__10193994]];
+      var elementIndex : Nat__490723111
+    };
+  stable sources :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?DataSource__1071164780]];
+      var elementIndex : Nat__490723111
+    }
+};

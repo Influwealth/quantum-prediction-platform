@@ -1,0 +1,282 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserId = principal;
+type UpdateSourceConfigRequest = 
+ record {
+   confidenceThreshold: opt Confidence;
+   enabled: opt bool;
+   sourceId: SourceId;
+   weight: opt float64;
+ };
+type UpdateCategorySourceRequest = 
+ record {
+   categoryId: CategoryId;
+   confidenceThreshold: opt Confidence;
+   enabled: opt bool;
+   sourceId: SourceId;
+   weight: opt float64;
+ };
+type UpdateCategoryRequest = 
+ record {
+   description: opt text;
+   displayName: opt text;
+   enabled: opt bool;
+   iconEmoji: opt text;
+   id: CategoryId;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type SourceId = text;
+type SetApiKeyRequest = 
+ record {
+   apiKey: text;
+   sourceId: SourceId;
+ };
+type Result_7 = 
+ variant {
+   err: ApiError;
+   ok: bool;
+ };
+type Result_6 = 
+ variant {
+   err: ApiError;
+   ok: nat;
+ };
+type Result_5 = 
+ variant {
+   err: ApiError;
+   ok: text;
+ };
+type Result_4 = 
+ variant {
+   err: ApiError;
+   ok: Category;
+ };
+type Result_3 = 
+ variant {
+   err: ApiError;
+   ok: CategorySourceConfig;
+ };
+type Result_2 = 
+ variant {
+   err: ApiError;
+   ok: AlgorithmConfig;
+ };
+type Result_1 = 
+ variant {
+   err: ApiError;
+   ok: DataSource;
+ };
+type Result = 
+ variant {
+   err: ApiError;
+   ok: Prediction;
+ };
+type PredictionAuditRecord = 
+ record {
+   confidence: Confidence;
+   note: text;
+   predictionId: nat;
+   snapshotAt: Timestamp;
+   status: OutcomeStatus;
+ };
+type Prediction = 
+ record {
+   categoryId: CategoryId;
+   confidence: Confidence;
+   createdAt: Timestamp;
+   eventDescription: text;
+   eventId: text;
+   eventTitle: text;
+   id: nat;
+   predictedOutcome: text;
+   sourcesContributing: vec SourceId;
+   status: OutcomeStatus;
+   tags: vec text;
+   updatedAt: Timestamp;
+ };
+type Page_2 = 
+ record {
+   items: vec AuditEntry;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type Page_1 = 
+ record {
+   items: vec Prediction;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type Page = 
+ record {
+   items: vec PredictionAuditRecord;
+   limit: nat;
+   offset: nat;
+   total: nat;
+ };
+type OutcomeStatus = 
+ variant {
+   pending;
+   resolved: record {
+               correct: bool;
+               resolvedAt: Timestamp;
+             };
+   voided;
+ };
+type FetchLog = 
+ record {
+   completedAt: opt Timestamp;
+   id: nat;
+   note: text;
+   predictionsIngested: nat;
+   sourceId: SourceId;
+   startedAt: Timestamp;
+   status: variant {
+             failed: text;
+             partialSuccess;
+             success;
+           };
+ };
+type DataSource = 
+ record {
+   apiKeyMasked: opt text;
+   apiKeyStored: bool;
+   cachedPayload: opt text;
+   confidenceThreshold: Confidence;
+   description: text;
+   displayName: text;
+   enabled: bool;
+   id: SourceId;
+   lastFetchError: opt text;
+   lastFetchedAt: opt Timestamp;
+   refreshSchedule: text;
+   requiresApiKey: bool;
+   weight: float64;
+ };
+type CreateCategoryRequest = 
+ record {
+   description: text;
+   displayName: text;
+   iconEmoji: text;
+ };
+type Confidence = nat;
+type CategorySourceConfig = 
+ record {
+   categoryId: CategoryId;
+   confidenceThreshold: Confidence;
+   enabled: bool;
+   sourceId: SourceId;
+   weight: float64;
+ };
+type CategoryId = text;
+type Category = 
+ record {
+   createdAt: Timestamp;
+   description: text;
+   displayName: text;
+   enabled: bool;
+   iconEmoji: text;
+   id: CategoryId;
+   updatedAt: Timestamp;
+ };
+type CalibrationBin = 
+ record {
+   actualAccuracy: float64;
+   bucketMax: nat;
+   bucketMin: nat;
+   correctPredictions: nat;
+   totalPredictions: nat;
+ };
+type AuditTrailFilter = 
+ record {
+   categoryId: opt CategoryId;
+   fromTime: opt Timestamp;
+   maxConfidence: opt Confidence;
+   minConfidence: opt Confidence;
+   sourceId: opt SourceId;
+   toTime: opt Timestamp;
+ };
+type AuditEntry = 
+ record {
+   action: text;
+   actor: UserId;
+   detail: text;
+   id: nat;
+   timestamp: Timestamp;
+ };
+type ApiError = 
+ variant {
+   externalApiError: text;
+   invalidInput: text;
+   notFound: text;
+   unauthorized;
+ };
+type AlgorithmConfig = 
+ record {
+   ensembleStrategy: text;
+   globalConfidenceThreshold: Confidence;
+   lastUpdatedAt: Timestamp;
+   lastUpdatedBy: UserId;
+ };
+type AccuracySummary = 
+ record {
+   calibrationBins: vec CalibrationBin;
+   categoryId: CategoryId;
+   totalCorrect: nat;
+   totalResolved: nat;
+   winRate: float64;
+ };
+service : {
+  createCategory: (req: CreateCategoryRequest) -> (Result_4);
+  deleteCategory: (id: CategoryId) -> (Result_7);
+  fetchAlphaVantage: () -> (Result_6);
+  fetchApify: (actorId: text) -> (Result_6);
+  fetchNewsApi: () -> (Result_6);
+  fetchOddsApi: () -> (Result_6);
+  fetchPolymarket: () -> (Result_6);
+  getAlgorithmConfig: () -> (AlgorithmConfig) query;
+  getCategory: (id: CategoryId) -> (opt Category) query;
+  getCategoryAccuracy: (categoryId: CategoryId) -> (AccuracySummary) query;
+  getGlobalCalibration: () -> (vec CalibrationBin) query;
+  getPrediction: (id: nat) -> (opt Prediction) query;
+  getSource: (sourceId: SourceId) -> (opt DataSource) query;
+  listCategories: () -> (vec Category) query;
+  listConfigAuditLog: (offset: nat, limit: nat) -> (Page_2) query;
+  listFetchLogs: (sourceId: opt SourceId, limit: nat) -> (vec FetchLog) query;
+  listPredictions: (categoryId: opt CategoryId, offset: nat, limit: nat) ->
+   (Page_1) query;
+  listSources: () -> (vec DataSource) query;
+  queryAuditTrail: (filter: AuditTrailFilter, offset: nat, limit: nat) ->
+   (Page) query;
+  resolvePrediction: (predictionId: nat, correct: bool) -> (Result);
+  runScheduledFetches: () -> ();
+  setApiKey: (req: SetApiKeyRequest) -> (Result_5);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateCategory: (req: UpdateCategoryRequest) -> (Result_4);
+  updateCategorySourceConfig: (req: UpdateCategorySourceRequest) ->
+   (Result_3);
+  updateGlobalThreshold: (threshold: Confidence) -> (Result_2);
+  updateSourceConfig: (req: UpdateSourceConfigRequest) -> (Result_1);
+  voidPrediction: (predictionId: nat) -> (Result);
+}
